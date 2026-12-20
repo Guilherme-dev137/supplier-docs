@@ -3,3 +3,8 @@ export { Prisma };
 export * as $Enums from './enums.js';
 export * from './enums.js';
 export type Supplier = Prisma.SupplierModel;
+export type User = Prisma.UserModel;
+export type Order = Prisma.OrderModel;
+export type DocumentType = Prisma.DocumentTypeModel;
+export type Document = Prisma.DocumentModel;
+export type DocumentVersion = Prisma.DocumentVersionModel;

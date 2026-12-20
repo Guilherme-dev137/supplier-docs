@@ -33,7 +33,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.QueryMode = exports.SortOrder = exports.SupplierScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.Decimal = void 0;
+exports.NullsOrder = exports.QueryMode = exports.SortOrder = exports.DocumentVersionScalarFieldEnum = exports.DocumentScalarFieldEnum = exports.DocumentTypeScalarFieldEnum = exports.OrderScalarFieldEnum = exports.UserScalarFieldEnum = exports.SupplierScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.Decimal = void 0;
 const runtime = __importStar(require("@prisma/client/runtime/index-browser"));
 exports.Decimal = runtime.Decimal;
 exports.NullTypes = {
@@ -45,7 +45,12 @@ exports.DbNull = runtime.DbNull;
 exports.JsonNull = runtime.JsonNull;
 exports.AnyNull = runtime.AnyNull;
 exports.ModelName = {
-    Supplier: 'Supplier'
+    Supplier: 'Supplier',
+    User: 'User',
+    Order: 'Order',
+    DocumentType: 'DocumentType',
+    Document: 'Document',
+    DocumentVersion: 'DocumentVersion'
 };
 exports.TransactionIsolationLevel = runtime.makeStrictEnum({
     ReadUncommitted: 'ReadUncommitted',
@@ -58,6 +63,48 @@ exports.SupplierScalarFieldEnum = {
     name: 'name',
     createdAt: 'createdAt'
 };
+exports.UserScalarFieldEnum = {
+    id: 'id',
+    name: 'name',
+    email: 'email',
+    role: 'role',
+    supplierId: 'supplierId',
+    createdAt: 'createdAt'
+};
+exports.OrderScalarFieldEnum = {
+    id: 'id',
+    number: 'number',
+    supplierId: 'supplierId',
+    countryCode: 'countryCode',
+    modal: 'modal',
+    orderedAt: 'orderedAt',
+    createdAt: 'createdAt'
+};
+exports.DocumentTypeScalarFieldEnum = {
+    code: 'code',
+    name: 'name'
+};
+exports.DocumentScalarFieldEnum = {
+    id: 'id',
+    orderId: 'orderId',
+    typeCode: 'typeCode',
+    createdAt: 'createdAt'
+};
+exports.DocumentVersionScalarFieldEnum = {
+    id: 'id',
+    documentId: 'documentId',
+    version: 'version',
+    originalName: 'originalName',
+    storageKey: 'storageKey',
+    mimeType: 'mimeType',
+    fileSizeBytes: 'fileSizeBytes',
+    status: 'status',
+    rejectionReason: 'rejectionReason',
+    uploadedById: 'uploadedById',
+    uploadedAt: 'uploadedAt',
+    reviewedById: 'reviewedById',
+    reviewedAt: 'reviewedAt'
+};
 exports.SortOrder = {
     asc: 'asc',
     desc: 'desc'
@@ -65,5 +112,9 @@ exports.SortOrder = {
 exports.QueryMode = {
     default: 'default',
     insensitive: 'insensitive'
+};
+exports.NullsOrder = {
+    first: 'first',
+    last: 'last'
 };
 //# sourceMappingURL=prismaNamespaceBrowser.js.map

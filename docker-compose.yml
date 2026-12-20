@@ -29,6 +29,10 @@ services:
       PORT: 3001
       FRONTEND_URL: http://localhost:3000
       DATABASE_URL: "postgresql://${POSTGRES_USER:-supplier_user}:${POSTGRES_PASSWORD:-supplier_dev_password}@db:5432/${POSTGRES_DB:-supplier_docs}"
+      UPLOAD_DIR: /app/uploads
+
+    volumes:
+      - ./backend/uploads:/app/uploads
 
     ports:
       - "127.0.0.1:3001:3001"

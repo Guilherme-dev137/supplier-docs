@@ -100,11 +100,15 @@ export type SupplierWhereInput = {
     id?: Prisma.IntFilter<"Supplier"> | number;
     name?: Prisma.StringFilter<"Supplier"> | string;
     createdAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string;
+    users?: Prisma.UserListRelationFilter;
+    orders?: Prisma.OrderListRelationFilter;
 };
 export type SupplierOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
     name?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
+    users?: Prisma.UserOrderByRelationAggregateInput;
+    orders?: Prisma.OrderOrderByRelationAggregateInput;
 };
 export type SupplierWhereUniqueInput = Prisma.AtLeast<{
     id?: number;
@@ -113,6 +117,8 @@ export type SupplierWhereUniqueInput = Prisma.AtLeast<{
     NOT?: Prisma.SupplierWhereInput | Prisma.SupplierWhereInput[];
     name?: Prisma.StringFilter<"Supplier"> | string;
     createdAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string;
+    users?: Prisma.UserListRelationFilter;
+    orders?: Prisma.OrderListRelationFilter;
 }, "id">;
 export type SupplierOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
@@ -135,20 +141,28 @@ export type SupplierScalarWhereWithAggregatesInput = {
 export type SupplierCreateInput = {
     name: string;
     createdAt?: Date | string;
+    users?: Prisma.UserCreateNestedManyWithoutSupplierInput;
+    orders?: Prisma.OrderCreateNestedManyWithoutSupplierInput;
 };
 export type SupplierUncheckedCreateInput = {
     id?: number;
     name: string;
     createdAt?: Date | string;
+    users?: Prisma.UserUncheckedCreateNestedManyWithoutSupplierInput;
+    orders?: Prisma.OrderUncheckedCreateNestedManyWithoutSupplierInput;
 };
 export type SupplierUpdateInput = {
     name?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    users?: Prisma.UserUpdateManyWithoutSupplierNestedInput;
+    orders?: Prisma.OrderUpdateManyWithoutSupplierNestedInput;
 };
 export type SupplierUncheckedUpdateInput = {
     id?: Prisma.IntFieldUpdateOperationsInput | number;
     name?: Prisma.StringFieldUpdateOperationsInput | string;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    users?: Prisma.UserUncheckedUpdateManyWithoutSupplierNestedInput;
+    orders?: Prisma.OrderUncheckedUpdateManyWithoutSupplierNestedInput;
 };
 export type SupplierCreateManyInput = {
     id?: number;
@@ -185,6 +199,14 @@ export type SupplierMinOrderByAggregateInput = {
 export type SupplierSumOrderByAggregateInput = {
     id?: Prisma.SortOrder;
 };
+export type SupplierNullableScalarRelationFilter = {
+    is?: Prisma.SupplierWhereInput | null;
+    isNot?: Prisma.SupplierWhereInput | null;
+};
+export type SupplierScalarRelationFilter = {
+    is?: Prisma.SupplierWhereInput;
+    isNot?: Prisma.SupplierWhereInput;
+};
 export type StringFieldUpdateOperationsInput = {
     set?: string;
 };
@@ -198,10 +220,126 @@ export type IntFieldUpdateOperationsInput = {
     multiply?: number;
     divide?: number;
 };
+export type SupplierCreateNestedOneWithoutUsersInput = {
+    create?: Prisma.XOR<Prisma.SupplierCreateWithoutUsersInput, Prisma.SupplierUncheckedCreateWithoutUsersInput>;
+    connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutUsersInput;
+    connect?: Prisma.SupplierWhereUniqueInput;
+};
+export type SupplierUpdateOneWithoutUsersNestedInput = {
+    create?: Prisma.XOR<Prisma.SupplierCreateWithoutUsersInput, Prisma.SupplierUncheckedCreateWithoutUsersInput>;
+    connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutUsersInput;
+    upsert?: Prisma.SupplierUpsertWithoutUsersInput;
+    disconnect?: Prisma.SupplierWhereInput | boolean;
+    delete?: Prisma.SupplierWhereInput | boolean;
+    connect?: Prisma.SupplierWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutUsersInput, Prisma.SupplierUpdateWithoutUsersInput>, Prisma.SupplierUncheckedUpdateWithoutUsersInput>;
+};
+export type SupplierCreateNestedOneWithoutOrdersInput = {
+    create?: Prisma.XOR<Prisma.SupplierCreateWithoutOrdersInput, Prisma.SupplierUncheckedCreateWithoutOrdersInput>;
+    connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutOrdersInput;
+    connect?: Prisma.SupplierWhereUniqueInput;
+};
+export type SupplierUpdateOneRequiredWithoutOrdersNestedInput = {
+    create?: Prisma.XOR<Prisma.SupplierCreateWithoutOrdersInput, Prisma.SupplierUncheckedCreateWithoutOrdersInput>;
+    connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutOrdersInput;
+    upsert?: Prisma.SupplierUpsertWithoutOrdersInput;
+    connect?: Prisma.SupplierWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.SupplierUpdateToOneWithWhereWithoutOrdersInput, Prisma.SupplierUpdateWithoutOrdersInput>, Prisma.SupplierUncheckedUpdateWithoutOrdersInput>;
+};
+export type SupplierCreateWithoutUsersInput = {
+    name: string;
+    createdAt?: Date | string;
+    orders?: Prisma.OrderCreateNestedManyWithoutSupplierInput;
+};
+export type SupplierUncheckedCreateWithoutUsersInput = {
+    id?: number;
+    name: string;
+    createdAt?: Date | string;
+    orders?: Prisma.OrderUncheckedCreateNestedManyWithoutSupplierInput;
+};
+export type SupplierCreateOrConnectWithoutUsersInput = {
+    where: Prisma.SupplierWhereUniqueInput;
+    create: Prisma.XOR<Prisma.SupplierCreateWithoutUsersInput, Prisma.SupplierUncheckedCreateWithoutUsersInput>;
+};
+export type SupplierUpsertWithoutUsersInput = {
+    update: Prisma.XOR<Prisma.SupplierUpdateWithoutUsersInput, Prisma.SupplierUncheckedUpdateWithoutUsersInput>;
+    create: Prisma.XOR<Prisma.SupplierCreateWithoutUsersInput, Prisma.SupplierUncheckedCreateWithoutUsersInput>;
+    where?: Prisma.SupplierWhereInput;
+};
+export type SupplierUpdateToOneWithWhereWithoutUsersInput = {
+    where?: Prisma.SupplierWhereInput;
+    data: Prisma.XOR<Prisma.SupplierUpdateWithoutUsersInput, Prisma.SupplierUncheckedUpdateWithoutUsersInput>;
+};
+export type SupplierUpdateWithoutUsersInput = {
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    orders?: Prisma.OrderUpdateManyWithoutSupplierNestedInput;
+};
+export type SupplierUncheckedUpdateWithoutUsersInput = {
+    id?: Prisma.IntFieldUpdateOperationsInput | number;
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    orders?: Prisma.OrderUncheckedUpdateManyWithoutSupplierNestedInput;
+};
+export type SupplierCreateWithoutOrdersInput = {
+    name: string;
+    createdAt?: Date | string;
+    users?: Prisma.UserCreateNestedManyWithoutSupplierInput;
+};
+export type SupplierUncheckedCreateWithoutOrdersInput = {
+    id?: number;
+    name: string;
+    createdAt?: Date | string;
+    users?: Prisma.UserUncheckedCreateNestedManyWithoutSupplierInput;
+};
+export type SupplierCreateOrConnectWithoutOrdersInput = {
+    where: Prisma.SupplierWhereUniqueInput;
+    create: Prisma.XOR<Prisma.SupplierCreateWithoutOrdersInput, Prisma.SupplierUncheckedCreateWithoutOrdersInput>;
+};
+export type SupplierUpsertWithoutOrdersInput = {
+    update: Prisma.XOR<Prisma.SupplierUpdateWithoutOrdersInput, Prisma.SupplierUncheckedUpdateWithoutOrdersInput>;
+    create: Prisma.XOR<Prisma.SupplierCreateWithoutOrdersInput, Prisma.SupplierUncheckedCreateWithoutOrdersInput>;
+    where?: Prisma.SupplierWhereInput;
+};
+export type SupplierUpdateToOneWithWhereWithoutOrdersInput = {
+    where?: Prisma.SupplierWhereInput;
+    data: Prisma.XOR<Prisma.SupplierUpdateWithoutOrdersInput, Prisma.SupplierUncheckedUpdateWithoutOrdersInput>;
+};
+export type SupplierUpdateWithoutOrdersInput = {
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    users?: Prisma.UserUpdateManyWithoutSupplierNestedInput;
+};
+export type SupplierUncheckedUpdateWithoutOrdersInput = {
+    id?: Prisma.IntFieldUpdateOperationsInput | number;
+    name?: Prisma.StringFieldUpdateOperationsInput | string;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    users?: Prisma.UserUncheckedUpdateManyWithoutSupplierNestedInput;
+};
+export type SupplierCountOutputType = {
+    users: number;
+    orders: number;
+};
+export type SupplierCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    users?: boolean | SupplierCountOutputTypeCountUsersArgs;
+    orders?: boolean | SupplierCountOutputTypeCountOrdersArgs;
+};
+export type SupplierCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    select?: Prisma.SupplierCountOutputTypeSelect<ExtArgs> | null;
+};
+export type SupplierCountOutputTypeCountUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.UserWhereInput;
+};
+export type SupplierCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.OrderWhereInput;
+};
 export type SupplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     name?: boolean;
     createdAt?: boolean;
+    users?: boolean | Prisma.Supplier$usersArgs<ExtArgs>;
+    orders?: boolean | Prisma.Supplier$ordersArgs<ExtArgs>;
+    _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["supplier"]>;
 export type SupplierSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
@@ -219,9 +357,19 @@ export type SupplierSelectScalar = {
     createdAt?: boolean;
 };
 export type SupplierOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "createdAt", ExtArgs["result"]["supplier"]>;
+export type SupplierInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    users?: boolean | Prisma.Supplier$usersArgs<ExtArgs>;
+    orders?: boolean | Prisma.Supplier$ordersArgs<ExtArgs>;
+    _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>;
+};
+export type SupplierIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {};
+export type SupplierIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {};
 export type $SupplierPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     name: "Supplier";
-    objects: {};
+    objects: {
+        users: Prisma.$UserPayload<ExtArgs>[];
+        orders: Prisma.$OrderPayload<ExtArgs>[];
+    };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: number;
         name: string;
@@ -278,6 +426,8 @@ export interface SupplierDelegate<ExtArgs extends runtime.Types.Extensions.Inter
 }
 export interface Prisma__SupplierClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise";
+    users<T extends Prisma.Supplier$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
+    orders<T extends Prisma.Supplier$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Supplier$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): runtime.Types.Utils.JsPromise<TResult1 | TResult2>;
     catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): runtime.Types.Utils.JsPromise<T | TResult>;
     finally(onfinally?: (() => void) | undefined | null): runtime.Types.Utils.JsPromise<T>;
@@ -290,16 +440,19 @@ export interface SupplierFieldRefs {
 export type SupplierFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.SupplierSelect<ExtArgs> | null;
     omit?: Prisma.SupplierOmit<ExtArgs> | null;
+    include?: Prisma.SupplierInclude<ExtArgs> | null;
     where: Prisma.SupplierWhereUniqueInput;
 };
 export type SupplierFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.SupplierSelect<ExtArgs> | null;
     omit?: Prisma.SupplierOmit<ExtArgs> | null;
+    include?: Prisma.SupplierInclude<ExtArgs> | null;
     where: Prisma.SupplierWhereUniqueInput;
 };
 export type SupplierFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.SupplierSelect<ExtArgs> | null;
     omit?: Prisma.SupplierOmit<ExtArgs> | null;
+    include?: Prisma.SupplierInclude<ExtArgs> | null;
     where?: Prisma.SupplierWhereInput;
     orderBy?: Prisma.SupplierOrderByWithRelationInput | Prisma.SupplierOrderByWithRelationInput[];
     cursor?: Prisma.SupplierWhereUniqueInput;
@@ -310,6 +463,7 @@ export type SupplierFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type SupplierFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.SupplierSelect<ExtArgs> | null;
     omit?: Prisma.SupplierOmit<ExtArgs> | null;
+    include?: Prisma.SupplierInclude<ExtArgs> | null;
     where?: Prisma.SupplierWhereInput;
     orderBy?: Prisma.SupplierOrderByWithRelationInput | Prisma.SupplierOrderByWithRelationInput[];
     cursor?: Prisma.SupplierWhereUniqueInput;
@@ -320,6 +474,7 @@ export type SupplierFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extension
 export type SupplierFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.SupplierSelect<ExtArgs> | null;
     omit?: Prisma.SupplierOmit<ExtArgs> | null;
+    include?: Prisma.SupplierInclude<ExtArgs> | null;
     where?: Prisma.SupplierWhereInput;
     orderBy?: Prisma.SupplierOrderByWithRelationInput | Prisma.SupplierOrderByWithRelationInput[];
     cursor?: Prisma.SupplierWhereUniqueInput;
@@ -330,6 +485,7 @@ export type SupplierFindManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 export type SupplierCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.SupplierSelect<ExtArgs> | null;
     omit?: Prisma.SupplierOmit<ExtArgs> | null;
+    include?: Prisma.SupplierInclude<ExtArgs> | null;
     data: Prisma.XOR<Prisma.SupplierCreateInput, Prisma.SupplierUncheckedCreateInput>;
 };
 export type SupplierCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -345,6 +501,7 @@ export type SupplierCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
 export type SupplierUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.SupplierSelect<ExtArgs> | null;
     omit?: Prisma.SupplierOmit<ExtArgs> | null;
+    include?: Prisma.SupplierInclude<ExtArgs> | null;
     data: Prisma.XOR<Prisma.SupplierUpdateInput, Prisma.SupplierUncheckedUpdateInput>;
     where: Prisma.SupplierWhereUniqueInput;
 };
@@ -363,6 +520,7 @@ export type SupplierUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extens
 export type SupplierUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.SupplierSelect<ExtArgs> | null;
     omit?: Prisma.SupplierOmit<ExtArgs> | null;
+    include?: Prisma.SupplierInclude<ExtArgs> | null;
     where: Prisma.SupplierWhereUniqueInput;
     create: Prisma.XOR<Prisma.SupplierCreateInput, Prisma.SupplierUncheckedCreateInput>;
     update: Prisma.XOR<Prisma.SupplierUpdateInput, Prisma.SupplierUncheckedUpdateInput>;
@@ -370,13 +528,37 @@ export type SupplierUpsertArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type SupplierDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.SupplierSelect<ExtArgs> | null;
     omit?: Prisma.SupplierOmit<ExtArgs> | null;
+    include?: Prisma.SupplierInclude<ExtArgs> | null;
     where: Prisma.SupplierWhereUniqueInput;
 };
 export type SupplierDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.SupplierWhereInput;
     limit?: number;
 };
+export type Supplier$usersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    select?: Prisma.UserSelect<ExtArgs> | null;
+    omit?: Prisma.UserOmit<ExtArgs> | null;
+    include?: Prisma.UserInclude<ExtArgs> | null;
+    where?: Prisma.UserWhereInput;
+    orderBy?: Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[];
+    cursor?: Prisma.UserWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[];
+};
+export type Supplier$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    select?: Prisma.OrderSelect<ExtArgs> | null;
+    omit?: Prisma.OrderOmit<ExtArgs> | null;
+    include?: Prisma.OrderInclude<ExtArgs> | null;
+    where?: Prisma.OrderWhereInput;
+    orderBy?: Prisma.OrderOrderByWithRelationInput | Prisma.OrderOrderByWithRelationInput[];
+    cursor?: Prisma.OrderWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[];
+};
 export type SupplierDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.SupplierSelect<ExtArgs> | null;
     omit?: Prisma.SupplierOmit<ExtArgs> | null;
+    include?: Prisma.SupplierInclude<ExtArgs> | null;
 };

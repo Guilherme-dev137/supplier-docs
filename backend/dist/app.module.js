@@ -12,6 +12,9 @@ const config_1 = require("@nestjs/config");
 const app_controller_js_1 = require("./app.controller.js");
 const app_service_js_1 = require("./app.service.js");
 const prisma_module_js_1 = require("./prisma/prisma.module.js");
+const demo_auth_module_js_1 = require("./modules/auth/demo-auth.module.js");
+const orders_module_js_1 = require("./modules/orders/orders.module.js");
+const documents_module_js_1 = require("./modules/documents/documents.module.js");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -22,6 +25,9 @@ exports.AppModule = AppModule = __decorate([
                 isGlobal: true,
             }),
             prisma_module_js_1.PrismaModule,
+            demo_auth_module_js_1.DemoAuthModule,
+            orders_module_js_1.OrdersModule,
+            documents_module_js_1.DocumentsModule,
         ],
         controllers: [app_controller_js_1.AppController],
         providers: [app_service_js_1.AppService],

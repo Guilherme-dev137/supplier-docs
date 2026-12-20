@@ -33,5 +33,20 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
     get supplier(): Prisma.SupplierDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
+    get user(): Prisma.UserDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    get order(): Prisma.OrderDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    get documentType(): Prisma.DocumentTypeDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    get document(): Prisma.DocumentDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    get documentVersion(): Prisma.DocumentVersionDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
 }
 export declare function getPrismaClientClass(): PrismaClientConstructor;
